@@ -884,7 +884,7 @@ class Task:
                 f"predictions_per_window must be iterable (e.g., a list) but got {type(predictions_per_window)}"
             )
         # Use strict=True to raise error if num_predictions does not match num_windows
-        for predictions, window in zip(predictions_per_window, self.iter_windows(), strict=True):
+        for predictions, window in zip(predictions_per_window, self.iter_windows(num_proc=8), strict=True):
             metric_scores = window.compute_metrics(
                 self.clean_and_validate_predictions(predictions),
                 metrics=metrics,
